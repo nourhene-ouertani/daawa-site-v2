@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette option C : ivoire lumineux, beige éclairci, doré affiné */
+  --color-ivory: #fffefc;
+  --color-cloud: #fffefc;
+  --color-sand: #fdf9f2;
+  --color-beige: #f7efe1;
+  --color-champagne: #fdf5ea;
+  --color-cream: #fffbf3;
+  --color-gold: #c2954f;
+  --color-gold-light: #e3c393;
+  --color-gold-deep: #93672f;
+  --color-bronze: #764e24;
+  --color-caramel: #a97a42;
+  --color-rose: #e8b7a7;
+  --color-sage: #a8b79b;
+  --color-lavender: #c4b3cf;
+  --color-coral: #e8a598;
+  --color-mint: #b7d7c7;
+
+  /* Compatibilité avec les classes existantes */
+  --color-sea-dark: #3c2917;
+  --color-sea: #7d5324;
+  --color-sea-light: #c2954f;
+  --color-sky: #fffbf3;
+  --color-ink: #241606;
+  --color-ink-soft: #fdf7ed;
+  --color-jasmine: #2e1e0c;
+
+  /* Textes — plus foncés pour un meilleur contraste */
+  --color-text-dark: #241606;
+  --color-text: #4a3216;
+  --color-text-light: #6d4f2e;
+  --color-text-muted: #8d7050;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif-alt: "Marcellus", serif;
+  --font-thin: "Italiana", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float-slow: floaty 9s ease-in-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-fall: fall 12s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.9; }
+  100% {
+    transform: translate3d(30px, 110vh, 0) rotate(420deg);
+    opacity: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(226, 189, 130, 0.11), transparent 34rem),
+    linear-gradient(180deg, #fffefc 0%, #fdf8ef 100%);
+  color: var(--color-text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold-deep));
+  border-radius: 99px;
+}
+
+@utility text-sea-gradient {
+  background: linear-gradient(
+    100deg,
+    #3c2917 0%,
+    #7d5324 35%,
+    #b98846 70%,
+    #4a3216 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(
+    100deg,
+    #6f4a22 0%,
+    #a9762f 24%,
+    #d9ad72 46%,
+    #a9762f 68%,
+    #6f4a22 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+@utility hairline {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 154, 91, 0.42),
+    transparent
+  );
+}
+
+@utility glass {
+  background: rgba(255, 250, 242, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 80px -45px rgba(91, 65, 39, 0.55);
+  backdrop-filter: blur(16px);
+}
+
+@utility glass-dark {
+  background: rgba(59, 42, 26, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+@utility soft-card {
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(220, 185, 135, 0.4);
+  box-shadow: 0 24px 70px -48px rgba(60, 41, 23, 0.55);
+  backdrop-filter: blur(12px);
+}
+
+/* Lisibilité des textes posés directement sur la vidéo (sans encadré) */
+@utility text-on-media {
+  text-shadow:
+    0 1px 2px rgba(255, 253, 248, 0.9),
+    0 2px 18px rgba(255, 253, 248, 0.75),
+    0 6px 44px rgba(255, 253, 248, 0.6);
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+.font-display { font-family: var(--font-display); }
+.font-script { font-family: var(--font-script); }
+.font-thin-serif { font-family: var(--font-thin); }
+.font-serif-alt { font-family: var(--font-serif-alt); }
+.font-arabic { font-family: var(--font-arabic); }
+
+.tracking-luxe {
+  letter-spacing: 0.42em;
+}
